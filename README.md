@@ -69,3 +69,6 @@ Only one necessary dependency (`pypdf`) is declared for PDF support. No `.env`, 
 3. Show the extracted skills, experience, and education.
 4. Paste a job description, choose a threshold, and generate the shortlist.
 5. Explain the score, matched skills, gaps, and whether LLM or local scoring was used.
+
+## DEMO VIDEO
+ demo video link: [DEMO VIDEO](https://youtu.be/1PcNIZcg1Jo)
