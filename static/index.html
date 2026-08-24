@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Resume Screener</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header><p class="eyebrow">Recruiting workspace</p><h1>Smart Resume Screener</h1><p>Upload resumes, define the role, and review evidence-based shortlists.</p></header>
+    <section class="panel"><h2>1. Add a candidate</h2>
+      <form id="upload-form"><label>Candidate name<input name="candidate_name" required placeholder="e.g. Aisha Patel"></label><label>Resume (PDF or .txt)<input name="resume" type="file" accept=".pdf,.txt" required></label><button>Extract and save</button></form><p id="upload-message" class="message"></p>
+    </section>
+    <section class="panel"><h2>Stored candidates</h2><div id="candidates" class="candidates">Loading candidates…</div></section>
+    <section class="panel"><h2>2. Screen against a job</h2>
+      <form id="match-form"><label>Job description<textarea name="job_description" required placeholder="Paste the role requirements, responsibilities, and preferred qualifications."></textarea></label><label>Shortlist threshold (1–10)<input name="minimum_score" type="number" min="1" max="10" value="6"></label><button>Generate shortlist</button></form><p class="hint">If <code>OPENAI_API_KEY</code> is configured, semantic evaluation uses the OpenAI Responses API. Otherwise the app uses its transparent local skills-and-experience fallback.</p>
+    </section>
+    <section class="panel"><h2>Shortlisted candidates</h2><div id="results" class="results">Add resumes and screen them to see results.</div></section>
+  </main><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+data/*.db
+.env
+.venv/
+node_modules/
+dist/
+build/
+.next/
+out/
+.vscode/
+.idea/
