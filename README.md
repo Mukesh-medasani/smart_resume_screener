@@ -4,9 +4,10 @@ A small, runnable recruiting-screening application built for the assignment. It 
 
 ## Run it
 
-Requirements: Python 3.10+ (no package installation required).
+Requirements: Python 3.10+ and the single required PDF parsing package.
 
 ```bash
+python -m pip install -r requirements.txt
 python app.py
 ```
 
@@ -24,7 +25,7 @@ python app.py
 
 `config.example.json` documents the placeholders only; it is not read by the app and contains no secrets.
 
-Text-based PDFs are parsed without dependencies. Image-only/scanned PDFs require OCR first; upload the extracted `.txt` file in that case. This constraint keeps the repository minimal and portable.
+Text-based PDFs are parsed with the lightweight `pypdf` package. Some PDF templates store letters separately; the app repairs this before extracting skills. Image-only/scanned PDFs still require OCR first; upload the extracted `.txt` file in that case.
 
 ## Features and API
 
@@ -59,7 +60,7 @@ The response is constrained to JSON, the score is bounded to 1–10, and any API
 
 ## Repository hygiene
 
-No dependencies, `.env`, database data, build outputs, editor folders, or `node_modules` are included. The supplied `.gitignore` enforces this. Before submitting, initialize a Git repository, commit the source files, push the `main` branch to a public GitHub repository, and verify the app starts from a clean clone.
+Only one necessary dependency (`pypdf`) is declared for PDF support. No `.env`, database data, build outputs, editor folders, or `node_modules` are included. The supplied `.gitignore` enforces this. Before submitting, initialize a Git repository, commit the source files, push the `main` branch to a public GitHub repository, and verify the app starts from a clean clone.
 
 ## Suggested demo flow
 

@@ -29,8 +29,8 @@ SKILL_VOCABULARY = {
     "tableau", "agile", "scrum", "figma", "testing", "ci/cd", "linux",
 }
 DEGREE_PATTERN = re.compile(
-    r"(?:b\.?s\.?|bachelor(?:'s)?|m\.?s\.?|master(?:'s)?|ph\.?d\.?|doctorate|"
-    r"b\.tech|m\.tech|bca|mca|mba)[^\n,.]{0,100}", re.I)
+    r"\b(?:b\.?s\.?|bachelor(?:'s)?|m\.?s\.?|master(?:'s)?|ph\.?d\.?|doctorate|"
+    r"b\.tech|m\.tech|bca|mca|mba)\b[^\n,.]{0,100}", re.I)
 YEAR_PATTERN = re.compile(r"\b(19\d{2}|20\d{2})\b")
 
 
@@ -43,20 +43,23 @@ def normalise(text: str) -> str:
 
 
 def extract_pdf_text(raw: bytes) -> str:
-    """Best-effort extraction for text PDFs without a third-party dependency.
-
-    It handles common literal PDF text operands. Scanned/image-only PDFs need OCR
-    before upload, which is intentionally kept out of this minimal application.
-    """
-    source = raw.decode("latin-1", errors="ignore")
-    parts: list[str] = []
-    for literal in re.findall(r"\((?:\\.|[^\\)])*\)\s*(?:Tj|'|\")", source):
-        value = literal[1:literal.rfind(")")]
-        value = re.sub(r"\\([nrtbf()\\])", lambda m: {"n": " ", "r": " ", "t": " ", "b": "", "f": "", "(": "(", ")": ")", "\\": "\\"}[m.group(1)], value)
-        parts.append(value)
-    for array in re.findall(r"\[(.*?)\]\s*TJ", source, flags=re.S):
-        parts.extend(re.findall(r"\((?:\\.|[^\\)])*\)", array))
-    text = " ".join(parts)
+    """Extract text from a digital PDF and repair character-spaced PDF fonts."""
+    try:
+        from pypdf import PdfReader
+    except ImportError as exc:
+        raise ValueError("PDF support requires pypdf. Run: python -m pip install -r requirements.txt") from exc
+    import io
+    try:
+        reader = PdfReader(io.BytesIO(raw))
+        text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    except Exception as exc:
+        raise ValueError("The PDF could not be read. Try a text-based PDF or OCR it first.") from exc
+    # Some PDFs store every letter separately: "P y t h o n" → "Python".
+    text = re.sub(
+        r"(?<!\w)(?:[A-Za-z0-9][ \t]){1,}[A-Za-z0-9](?!\w)",
+        lambda match: re.sub(r"[ \t]+", "", match.group(0)),
+        text,
+    )
     return re.sub(r"\s+", " ", text).strip()
 
 
